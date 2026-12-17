@@ -55,44 +55,8 @@
     {% endfor %}
   </ul>
   {% else %}
-  <section style="margin-bottom: 2rem;">
-    <div class="section-heading">Pre-print</div>
-    <ul class="pub-list" id="{{ include.list_id | default: 'pub-list' }}-preprint">
-      {% for item in preprints %}
-      <li class="pub-card" id="pub-{{ item.id }}" data-tags="{{ item.tags | join: ',' }}">
-        <div class="pub-card-body">
-          <p class="pub-title">{{ item.title }}</p>
-          <p class="pub-authors">{{ item.authors }}</p>
-          <div class="pub-meta-row" style="display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;">
-            <div class="pub-meta-line">
-              <span>{{ item.status }}</span><span class="pub-meta-sep">·</span><span>{{ item.venue_html | default: item.venue }}</span>
-            </div>
-            {% if item.tag_labels %}
-            <div class="pub-meta-line" style="display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-start;align-items:flex-start;">
-              {% for tag in item.tag_labels %}
-              <span class="pub-tag tag-{{ tag.key }}">{{ tag.label }}</span>{% endfor %}
-            </div>
-            {% endif %}
-          </div>
-          <div class="pub-actions">
-            <span class="pub-links">
-              {% for link in item.links %}
-              <a href="{{ link.href }}" {% if link.target %}target="{{ link.target }}"{% endif %}{% if link.rel %} rel="{{ link.rel }}"{% endif %} aria-label="{{ link.aria | default: link.label }}">{{ link.label }}</a>
-              {% endfor %}
-            </span>
-            <button class="pub-expand-btn" onclick="toggleBibtex('pub-{{ item.id }}')">BibTeX <span class="expand-arrow bibtex-expand-arrow">▶</span></button>
-            <button class="pub-expand-btn" onclick="toggleAbstract('pub-{{ item.id }}')">Abstract <span class="expand-arrow">▶</span></button>
-          </div>
-          <div class="pub-bibtex-wrap"><pre class="pub-bibtex">{{ item.bibtex }}</pre></div>
-          <div class="pub-abstract-wrap"><p class="pub-abstract">{{ item.abstract }}</p></div>
-        </div>
-        <div class="pub-card-thumb">{% if item.badge %}<span class="pub-thumb-badge pub-thumb-badge-{{ item.badge_type | default: item.section | downcase }}">{{ item.badge }}</span>{% endif %}<img src="{{ item.image }}" alt="{{ item.image_alt | default: item.title }}"/></div>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-
-  <section>
+  <div class="pub-columns">
+  <section class="pub-col pub-col-journal">
     <div class="section-heading">Journal</div>
     <ul class="pub-list" id="{{ include.list_id | default: 'pub-list' }}-journal">
       {% for item in journals %}
@@ -128,6 +92,44 @@
       {% endfor %}
     </ul>
   </section>
+
+  <section class="pub-col pub-col-preprint">
+    <div class="section-heading">Pre-print</div>
+    <ul class="pub-list" id="{{ include.list_id | default: 'pub-list' }}-preprint">
+      {% for item in preprints %}
+      <li class="pub-card" id="pub-{{ item.id }}" data-tags="{{ item.tags | join: ',' }}">
+        <div class="pub-card-body">
+          <p class="pub-title">{{ item.title }}</p>
+          <p class="pub-authors">{{ item.authors }}</p>
+          <div class="pub-meta-row" style="display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;">
+            <div class="pub-meta-line">
+              <span>{{ item.status }}</span><span class="pub-meta-sep">·</span><span>{{ item.venue_html | default: item.venue }}</span>
+            </div>
+            {% if item.tag_labels %}
+            <div class="pub-meta-line" style="display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-start;align-items:flex-start;">
+              {% for tag in item.tag_labels %}
+              <span class="pub-tag tag-{{ tag.key }}">{{ tag.label }}</span>{% endfor %}
+            </div>
+            {% endif %}
+          </div>
+          <div class="pub-actions">
+            <span class="pub-links">
+              {% for link in item.links %}
+              <a href="{{ link.href }}" {% if link.target %}target="{{ link.target }}"{% endif %}{% if link.rel %} rel="{{ link.rel }}"{% endif %} aria-label="{{ link.aria | default: link.label }}">{{ link.label }}</a>
+              {% endfor %}
+            </span>
+            <button class="pub-expand-btn" onclick="toggleBibtex('pub-{{ item.id }}')">BibTeX <span class="expand-arrow bibtex-expand-arrow">▶</span></button>
+            <button class="pub-expand-btn" onclick="toggleAbstract('pub-{{ item.id }}')">Abstract <span class="expand-arrow">▶</span></button>
+          </div>
+          <div class="pub-bibtex-wrap"><pre class="pub-bibtex">{{ item.bibtex }}</pre></div>
+          <div class="pub-abstract-wrap"><p class="pub-abstract">{{ item.abstract }}</p></div>
+        </div>
+        <div class="pub-card-thumb">{% if item.badge %}<span class="pub-thumb-badge pub-thumb-badge-{{ item.badge_type | default: item.section | downcase }}">{{ item.badge }}</span>{% endif %}<img src="{{ item.image }}" alt="{{ item.image_alt | default: item.title }}"/></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  </div>
   {% endif %}
 
   {% if include.featured_only and research_items.size == 0 %}

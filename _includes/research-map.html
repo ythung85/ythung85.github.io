@@ -1,0 +1,30 @@
+<aside class="research-map" aria-labelledby="research-map-title" data-research-map>
+  <div class="research-map-heading"><span>FIELD NOTES / 001</span><span class="research-map-signal" aria-hidden="true"></span></div>
+  <h2 id="research-map-title">Research <em>constellation</em></h2>
+  <p class="research-map-intro">Choose a planet to unfold its papers, arranged by year.</p>
+  <div class="research-map-graph" aria-label="Research interests">
+    <svg class="research-map-lines" viewBox="0 0 300 270" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="150" cy="135" rx="96" ry="83"/><circle cx="150" cy="135" r="3"/></svg>
+    <span class="map-center black-hole" aria-hidden="true"><span class="bh-disk bh-disk-back"></span><span class="bh-core"></span><span class="bh-disk bh-disk-front"></span></span>
+    {%- for interest in site.data.research_interests %}
+    <button class="map-planet map-planet-{{ interest.id }} tone-{{ interest.tone }}" type="button" data-interest="{{ interest.id }}" aria-controls="map-list-{{ interest.id }}" aria-expanded="false" aria-label="Show {{ interest.label }} papers">
+      <span class="map-planet-body" aria-hidden="true"></span><span class="map-planet-label">{{ interest.label }}</span><small>{{ interest.number }}</small>
+    </button>
+    {%- endfor %}
+  </div>
+  <div class="research-map-results-wrap" aria-live="polite">
+    {%- assign ordered_research = site.data.research | sort: 'year' | reverse %}
+    {%- for interest in site.data.research_interests %}
+    <div class="research-map-results" id="map-list-{{ interest.id }}" hidden>
+      <div class="research-map-results-heading"><span class="result-tone tone-{{ interest.tone }}"></span><strong>{{ interest.label }}</strong><span>PAPERS / BY YEAR</span></div>
+      {%- assign previous_year = 0 %}
+      {%- for item in ordered_research %}
+        {%- if item.interests contains interest.id %}
+          {%- if item.year != previous_year %}<div class="research-map-year">{{ item.year }}</div>{% assign previous_year = item.year %}{% endif %}
+          <a class="research-map-paper" href="{{ '/publication' | relative_url }}#pub-{{ item.id }}"><span>{{ item.title }}</span><span aria-hidden="true">↗</span></a>
+        {%- endif %}
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+  <div class="research-map-footer"><span>04 RESEARCH FIELDS</span><span>SELECT TO EXPLORE</span></div>
+</aside>

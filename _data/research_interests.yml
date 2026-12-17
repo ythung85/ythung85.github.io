@@ -1,0 +1,20 @@
+- id: llm
+  label: LLM evaluation
+  tag: llm
+  tone: violet
+  number: "01"
+- id: ml
+  label: Interpretable ML
+  tag: ml
+  tone: blue
+  number: "02"
+- id: stat
+  label: Statistical models
+  tag: stat
+  tone: amber
+  number: "03"
+- id: rel
+  label: Reliability
+  tag: rel
+  tone: sage
+  number: "04"

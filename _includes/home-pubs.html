@@ -1,0 +1,29 @@
+{%- comment -%} Compact featured publications for the home page: image | title, authors, tags. Click to unfold the TL;DR. {%- endcomment -%}
+{%- assign featured = site.data.research | where: "featured", true | sort: "home_order" %}
+<ol class="pub-compact-list">
+  {%- for item in featured %}
+  <li class="pub-compact" id="home-pub-{{ item.id }}">
+    <details>
+      <summary>
+        <span class="pc-thumb">
+          <img src="{{ item.image }}" alt="{{ item.image_alt | default: item.title }}" loading="lazy">
+          {%- if item.badge %}<span class="pc-badge">{{ item.badge }}</span>{% endif %}
+        </span>
+        <span class="pc-body">
+          <span class="pc-venue">{{ item.venue }}{% if item.status %} · {{ item.status }}{% endif %}</span>
+          <span class="pc-title">{{ item.title }}</span>
+          <span class="pc-authors">{{ item.authors }}</span>
+          {%- if item.tag_labels %}
+          <span class="pc-tags">{% for tag in item.tag_labels %}<span class="pc-tag">{{ tag.label }}</span>{% endfor %}</span>
+          {%- endif %}
+        </span>
+        <span class="pc-toggle" aria-hidden="true"><span>TL;DR</span><i></i></span>
+      </summary>
+      <div class="pc-tldr">
+        <p>{{ item.tldr | default: item.abstract | truncatewords: 40 }}</p>
+        <a href="{{ '/publication' | relative_url }}#pub-{{ item.id }}">Abstract &amp; BibTeX →</a>
+      </div>
+    </details>
+  </li>
+  {%- endfor %}
+</ol>

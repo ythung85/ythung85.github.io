@@ -1,9 +1,12 @@
 # Set featured: true to show this item on the home page.
 - id: aura
+  year: 2026
+  interests: [llm]
   section: preprint
   home_order: 2
   featured: true
   title: "AURA: Adaptive Uncertainty-aware Refinement for LLM-as-a-Judge Auditing."
+  tldr: "Treats trust in an LLM judge as a latent quantity and refines it step by step, sending only the most uncertain pairwise comparisons to humans for review."
   authors: "Zilong Zhang,<strong> Noah Yi-Ting Hung</strong>, Weiyi He, Lei Ding, Junxi Chang, Chi-Kuang Yeh."
   status: "Submitted"
   venue: "arXiv 2026"
@@ -33,10 +36,13 @@
   badge: "arXiv'26"
 
 - id: pu
+  year: 2026
+  interests: [llm]
   section: preprint
   home_order: 3
   featured: true
   title: "Quantifying and Auditing LLM Evaluation via Positive-Unlabeled Learning."
+  tldr: "Frames LLM-as-a-judge auditing as positive–unlabeled learning and uses partial optimal transport to correct biased judges (e.g. verbosity bias) without retraining."
   authors: "Zilong Zhang<sup>*</sup>, <strong>Noah Yi-Ting Hung<sup>*</sup></strong>, Lei Ding, Chi-Kuang Yeh."
   status: "Submitted"
   venue: "arXiv 2026"
@@ -66,10 +72,13 @@
   badge: "arXiv'26"
 
 - id: sdami
+  year: 2025
+  interests: [ml]
   section: preprint
   home_order: 4
   featured: true
   title: "Sparse Deep Additive Model with Interactions: Enhancing Interpretability and Predictability"
+  tldr: "A sparse deep additive model that separates main effects from interactions, staying interpretable and accurate when there are many features but few samples."
   authors: "<strong>Noah Yi-Ting Hung</strong>, Li-Hsiang Lin, Vince D. Calhoun"
   status: "Submitted"
   venue: "arXiv 2025"
@@ -103,10 +112,13 @@
   badge: "arXiv'25"
 
 - id: dps
+  year: 2026
+  interests: [stat]
   section: journal
   home_order: 1
   featured: true
   title: "Deep P-Spline: Theory, Fast Tuning, and Application"
+  tldr: "Links neuron selection to spline knot placement: a difference penalty plus ECM tuning chooses the network structure automatically, with theory showing it overcomes the curse of dimensionality."
   authors: "<strong>Noah Yi-Ting Hung</strong>, Li-Hsiang Lin, Vince D. Calhoun"
   status: "Accepted"
   venue: "JASA 2026"
@@ -152,6 +164,8 @@
 
 
 - id: sugar
+  year: 2026
+  interests: [stat]
   section: journal
   home_order: 999
   featured: false
@@ -187,10 +201,13 @@
 
 
 - id: smc
+  year: 2024
+  interests: [rel]
   section: journal
   home_order: 5
   featured: true
   title: "Semi-Markov Process-Driven Maintenance Scheduling for Tainter Gate System Considering Multiple Limit States"
+  tldr: "Uses a semi-Markov process to plan maintenance for Tainter gates, which sit dormant for long periods and must be checked against several limit states."
   authors: "John Thedy, Kuo-Wei Liao, <strong>Noah Yi-Ting Hung</strong>"
   status: "Accepted"
   venue: "JSHM 2024"

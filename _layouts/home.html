@@ -1,74 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-
   {%- include head.html -%}
+  <body class="home-page cosmos-page monument" data-page="{% if page.url == '/' %}home{% elsif page.url contains 'publication' %}research{% elsif page.url contains 'post' %}posts{% elsif page.url contains 'gallery' %}gallery{% else %}home{% endif %}">
+    <div class="cosmos-sky" aria-hidden="true"><span class="sky-glow"></span><span class="sky-stars"></span></div>
 
-  <body class="home-page">
+    <div class="cosmos-shell">
+      <header class="cosmos-header">
+        <a class="cosmos-signature" href="/" aria-label="Noah Yi-Ting Hung — Home">
+          <span class="signature-mark" aria-hidden="true"><span class="signature-letter">N</span><span class="signature-slash"></span><span class="signature-letter">H</span></span>
+          <span class="signature-name"><strong>Noah Yi-Ting Hung</strong><small>RESEARCH · DATA SCIENCE</small></span>
+        </a>
+        <nav class="cosmos-header-nav" aria-label="Primary navigation">
+          <a href="/" data-orbit-nav="home" {% if page.url == '/' %}aria-current="page"{% endif %}>HOME{% if page.url == '/' %}<i class="tab-mark" aria-hidden="true"></i>{% endif %}</a>
+          <a href="/publication" data-orbit-nav="research" {% if page.url contains 'publication' %}aria-current="page"{% endif %}>RESEARCH{% if page.url contains 'publication' %}<i class="tab-mark" aria-hidden="true"></i>{% endif %}</a>
+          <a href="/post" data-orbit-nav="posts" {% if page.url contains 'post' %}aria-current="page"{% endif %}>POSTS{% if page.url contains 'post' %}<i class="tab-mark" aria-hidden="true"></i>{% endif %}</a>
+          <a href="/gallery" data-orbit-nav="gallery" {% if page.url contains 'gallery' %}aria-current="page"{% endif %}>GALLERY{% if page.url contains 'gallery' %}<i class="tab-mark" aria-hidden="true"></i>{% endif %}</a>
+        </nav>
+      </header>
 
-    <div class="home-wrap">
-      <div class="home-layout">
+      <main>
+        <section class="orbit-stage" aria-label="Explore the site">
+          <div class="orbit-ring orbit-ring-one" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-two" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-three" aria-hidden="true"></div>
 
-        <!-- ── Sidebar ──────────────────────────────── -->
-        <aside class="home-sidebar">
-          <div class="sidebar-inner">
+          <a class="orbit-link orbit-home {% if page.url == '/' %}is-current{% endif %}" href="/" data-destination="home" {% if page.url == '/' %}aria-current="page"{% endif %}><span class="orbit-dot"></span><span>HOME</span></a>
+          <a class="orbit-link orbit-research {% if page.url contains 'publication' %}is-current{% endif %}" href="/publication" data-destination="research" {% if page.url contains 'publication' %}aria-current="page"{% endif %}><span class="orbit-dot"></span><span>RESEARCH</span></a>
+          <a class="orbit-link orbit-posts {% if page.url contains 'post' %}is-current{% endif %}" href="/post" data-destination="posts" {% if page.url contains 'post' %}aria-current="page"{% endif %}><span class="orbit-dot"></span><span>POSTS</span></a>
+          <a class="orbit-link orbit-gallery {% if page.url contains 'gallery' %}is-current{% endif %}" href="/gallery" data-destination="gallery" {% if page.url contains 'gallery' %}aria-current="page"{% endif %}><span class="orbit-dot"></span><span>GALLERY</span></a>
 
-            <div class="sidebar-photo-wrap">
-              <img src="/assets/images/profile.png" alt="Noah Yi-Ting Hung" class="sidebar-photo"/>
+          <div class="orbit-core">
+            <div class="core-portrait-wrap"><img class="core-portrait" src="/assets/images/profile-portrait.jpg" width="960" height="1200" alt="Portrait of Noah Yi-Ting Hung"></div>
+            <div class="core-copy">
+              <span class="core-kicker">{% if page.url == '/' %}A FIELD OF QUESTIONS / 2026{% elsif page.url contains 'publication' %}SELECTED WORK &amp; PUBLICATIONS{% elsif page.url contains 'post' %}THOUGHTS &amp; EXPLORATIONS{% elsif page.url contains 'gallery' %}PLACES &amp; MOMENTS{% endif %}</span>
+              <h1>{% if page.url == '/' %}Noah Yi-Ting <br><em>Hung.</em>{% else %}{{ page.page_title | default: page.title }}<em>.</em>{% endif %}</h1>
+              {% if page.url == '/' %}{% include about.html %}{% else %}<p>{% if false %}{% elsif page.url contains 'publication' %}Models, methods, and the ideas behind them.{% elsif page.url contains 'post' %}Notes on learning, statistics, and what I am building.{% elsif page.url contains 'gallery' %}A visual record of places that have shaped my journey.{% endif %}</p>{% endif %}
+              <div class="core-meta"><span><span class="meta-point"></span> ATLANTA, GA</span><span>GEORGIA STATE UNIVERSITY</span></div>
             </div>
-
-            <h1 class="sidebar-name">Noah Yi-Ting <strong>Hung</strong></h1>
-
-            <p class="sidebar-role">PhD Candidate</p>
-            <p class="sidebar-affil">Machine Learning &amp; Data Science<br>Georgia State University</p>
-
-            <div class="sidebar-links">
-              <a href="mailto:yhung7@gsu.edu" title="Email"><i class="fa fa-envelope"></i></a>
-              <a href="https://scholar.google.com/citations?user=uhPzWCEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fa fa-graduation-cap"></i></a>
-              <a href="https://www.linkedin.com/in/yitinghung/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            </div>
-
-            <p class="sidebar-location"><i class="fas fa-location-dot"></i>&nbsp; Atlanta, GA</p>
-
           </div>
-        </aside>
+          {%- if page.url == '/' %}
+          {%- include research-map.html %}
+          {%- endif %}
+          <span class="orbit-coordinate orbit-coordinate-left" aria-hidden="true">33°44′55″ N / 84°23′37″ W</span>
+          <span class="orbit-coordinate orbit-coordinate-right" aria-hidden="true">SCROLL TO EXPLORE ↓</span>
+        </section>
+        {%- if page.url == '/' %}<div class="score-interlude" aria-hidden="true"><span class="score-caption">SOUND / SPACE / TIME</span><span class="score-staff"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="score-index">N° 01 — 12</span></div>{%- endif %}
 
-        <!-- ── Content ──────────────────────────────── -->
-        <main class="home-content">
-
-          <!-- Dynamic header: title changes per page, nav shows other pages -->
-          <div class="content-header {% if page.layout == 'post-single' %}content-header-post{% endif %}">
-            <div>
-              <h2 class="page-title">{{ page.page_title | default: page.title }}</h2>
-              <div class="page-title-bar"></div>
-            </div>
-            <nav class="content-nav">
-              {% unless page.url == '/' %}
-              <a href="/" class="content-nav-link">Home</a>
-              {% endunless %}
-              {% unless page.url == '/publication' or page.url == '/publication/' %}
-              <a href="/publication" class="content-nav-link">Research</a>
-              {% endunless %}
-              {% unless page.url == '/post' or page.url == '/post/' %}
-              <a href="/post" class="content-nav-link">Posts</a>
-              {% endunless %}
-              {% unless page.url == '/gallery' or page.url == '/gallery/' %}
-              <a href="/gallery" class="content-nav-link">Gallery</a>
-              {% endunless %}
-            </nav>
+        <div class="home-content cosmos-content" id="content">
+          <div class="content-header">
+            <div><span class="content-eyebrow">{% if page.url == '/' %}01 / LATELY{% elsif page.url contains 'publication' %}02 / WORK{% elsif page.url contains 'post' %}03 / JOURNAL{% elsif page.url contains 'gallery' %}04 / VISUAL DIARY{% endif %}</span><h2 class="page-title">{{ page.page_title | default: page.title }}</h2></div>
+            <span class="content-header-line" aria-hidden="true"></span>
           </div>
-
           {{ content }}
-
-          <footer class="home-footer">
-            <p>Last updated: <span id="date">…</span></p>
-          </footer>
-        </main>
-
-      </div>
+          <footer class="home-footer"><span>© {{ 'now' | date: '%Y' }} NOAH YI-TING HUNG</span><span>LAST UPDATED <span id="date">…</span></span></footer>
+        </div>
+      </main>
     </div>
 
+    <div class="scroll-dog" data-scroll-dog aria-hidden="true" style="--dog-sprite: url('{{ '/assets/images/mascot/marble-research-dog.png' | relative_url }}')">
+      <span class="scroll-dog-frame scroll-dog-sleep"></span>
+      <span class="scroll-dog-frame scroll-dog-wake"></span>
+      <span class="scroll-dog-frame scroll-dog-rise"></span>
+      <span class="scroll-dog-frame scroll-dog-research"></span>
+    </div>
+
+    <script src="{{ '/assets/js/scroll-dog.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/research-map.js' | relative_url }}" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
     <script src="{{ '/assets/js/github_date.js' | relative_url }}"></script>
-
   </body>
 </html>

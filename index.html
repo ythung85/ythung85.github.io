@@ -2,38 +2,18 @@
 layout: home
 title: Noah Yi-Ting Hung
 description: PhD Candidate | Machine Learning & Data Science | Georgia State University
-page_title: About
+page_title: News
 ---
 
-<!-- ══ About ══════════════════════════════════════════════════ -->
-<section class="intro-section" style="margin-bottom: 2.4rem;">
-  <p>
-    I am a PhD candidate in Machine Learning and Data Science at the Department of Mathematics and Statistics,
-    <a href="https://gsu.edu" class="inst inst-gsu">
-      <img class="inst-logo inst-logo-wide" src="/assets/images/logo/gsu.png" alt="GSU logo">Georgia State University</a>,
-    advised by Professor <a href="https://sites.google.com/prod/view/li-hsianglin/main-page?authuser=0" class="advisor">Li-Hsiang Lin</a>.
-    I received my M.S. in Joint Statistics and Computer Science from
-    <a href="https://purdue.edu" class="inst inst-purdue">
-      <img class="inst-logo inst-logo-wide" src="/assets/images/logo/purdue.png" alt="Purdue University logo">Purdue University</a>,
-    where I worked with Professor <a href="https://www.qiguo.org" class="advisor">Qi Guo</a> on computer vision. I completed my B.S. at
-    <a href="https://ntu.edu.tw" class="inst inst-ntu">
-      <img class="inst-logo" src="/assets/images/logo/ntu.png" alt="National Taiwan University logo">National Taiwan University</a>
-    under <a href="" class="advisor">Ku-Wei Liao</a> on reliability engineering.</p>
-    <p class="intro-interest-lead">Before my PhD, I was also a graduate research assistant with Professor <a href="https://misg.stat.nycu.edu.tw" class="advisor">Henry Horng-Shing Lu</a>,
-    working on deep mixture density networks. My current research interests center on the following themes:</p>
-  <ul class="intro-interest-list">
-    <li>Statistical modeling and uncertainty quantification for high-dimensional modeling.</li>
-    <li>Interpretable and non-parametric machine learning methods.</li>
-    <li>Learning, evaluation, and auditing for large language models.</li>
-    <li>Optimization problems in finance and portfolio allocation.</li>
-  </ul>
-</section>
-
-
+<div class="home-split">
 <!-- ══ News ═══════════════════════════════════════════════════ -->
-<section style="margin-bottom: 2.4rem;">
-  <div class="section-heading">📌 News</div>
+<section class="home-news">
+  <div class="split-heading"><span>01 / LATELY</span><h2>News</h2></div>
   <ul class="news-list">
+    <li class="news-row news-new">
+      <span class="news-pill">Nov. 2026</span>
+      <span class="news-text"><span class="news-new-label">NEW</span>I will join <span class="capital-one-name"><img src="/assets/images/logo/capital-one.svg" alt="Capital One"></span> as a PhD DSIP Intern in McLean, VA, in Summer 2027, focusing on <span class="news-highlight">Agentic Evaluation</span> and <span class="news-highlight">AI Foundation</span>.</span>
+    </li>
     <li class="news-row">
       <span class="news-pill">Jun. 2026</span>
       <span class="news-text">💼 I will start my internship at <a href="https://www.jpmorganchase.com" class="inst inst-jpmc">
@@ -68,225 +48,9 @@ page_title: About
   </details>
 </section>
 
-
-<!-- ══ Selected Research ══════════════════════════════════════ -->
-{% include research-section.html featured_only=true %}
-
-
-<!-- ══ Travel Globe ═══════════════════════════════════════════ -->
-<section>
-  <div class="section-heading">🌏 Around the World</div>
-  <p style="font-size:.83rem;color:var(--faint);margin-bottom:.85rem;">
-    Drag to rotate · places I've lived, studied, and presented
-  </p>
-  <div class="globe-rect" id="globe-wrap">
-    <svg id="globe-svg"></svg>
-    <div class="globe-controls">
-      <button class="globe-btn" id="g-zoom-in"  title="Zoom in">+</button>
-      <button class="globe-btn" id="g-zoom-out" title="Zoom out">−</button>
-      <button class="globe-btn" id="g-reset"    title="Reset view">⟳</button>
-    </div>
-  </div>
+<!-- ══ Selected publications ══════════════════════════════════ -->
+<section class="home-pubs">
+  <div class="split-heading"><span>02 / SELECTED WORK</span><h2>Publications</h2><a href="{{ '/publication' | relative_url }}">All research →</a></div>
+  {% include home-pubs.html %}
 </section>
-
-<!-- D3 + topojson — both have proper UMD/IIFE CDN builds -->
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-<script>
-  /* ── D3 Globe ── */
-  (function () {
-    const LOCS = [
-      {% for loc in site.data.gallery.locations %}
-      { lat:{{ loc.lat }}, lng:{{ loc.lng }}, name:"{{ loc.name }}",
-        home:{{ loc.home | default: false }}, desc:"{{ loc.desc }}" }{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    ];
-    const HOME     = LOCS.find(l => l.home);
-    const NON_HOME = LOCS.filter(l => !l.home);
-
-    /* ── Sizing ── */
-    const wrap = document.getElementById('globe-wrap');
-    const W = wrap.clientWidth;
-    wrap.style.height = Math.round(W * 0.52) + 'px';
-    const R = W / 2 - 2;
-
-    /* Initial view: North America centre (lng ≈ −96, lat ≈ 38) */
-    const INIT_λ = 96, INIT_φ = -38;
-    let λ = INIT_λ, φ = INIT_φ;
-    let curScale = R;
-    const MIN_SCALE = R * 0.55, MAX_SCALE = R * 5;
-    let dragging = false, lastMX, lastMY;
-
-    const svg = d3.select('#globe-svg').attr('width', W).attr('height', W);
-    const projection = d3.geoOrthographic()
-      .scale(curScale).translate([W/2, W/2]).clipAngle(90).rotate([λ, φ]);
-    const pathGen = d3.geoPath().projection(projection);
-
-    /* Clip */
-    svg.append('defs').append('clipPath').attr('id', 'gc')
-      .append('circle').attr('cx', W/2).attr('cy', W/2).attr('r', R);
-
-    /* Ocean */
-    svg.append('circle').attr('cx', W/2).attr('cy', W/2).attr('r', R).attr('fill', '#B8CFE0');
-
-    const cG = svg.append('g').attr('clip-path', 'url(#gc)');
-
-    /* Graticule */
-    const gLine = cG.append('path').datum(d3.geoGraticule()())
-      .attr('fill', 'none').attr('stroke', 'rgba(255,255,255,.2)').attr('stroke-width', .4);
-
-    /* Layer groups (z-order: land → country lines → state lines → routes → markers) */
-    const landG    = cG.append('g');
-    const countryG = cG.append('g');
-    const stateG   = cG.append('g');
-    const routeG   = cG.append('g');
-    const markerG  = cG.append('g');
-
-    /* Sphere ring */
-    svg.append('circle').attr('cx', W/2).attr('cy', W/2).attr('r', R)
-      .attr('fill', 'none').attr('stroke', 'rgba(150,140,130,.28)').attr('stroke-width', 1.5);
-
-    /* Dashed great-circle routes from home to each location */
-    const routeFeatures = NON_HOME.map(dest => {
-      const interp = d3.geoInterpolate([HOME.lng, HOME.lat], [dest.lng, dest.lat]);
-      return { type:'Feature', geometry:{ type:'LineString',
-        coordinates: d3.range(81).map(i => interp(i/80)) } };
-    });
-    const routes = routeG.selectAll('path.gr').data(routeFeatures)
-      .join('path').attr('class', 'gr')
-      .attr('fill', 'none').attr('stroke', '#9B8264').attr('stroke-width', 1.5)
-      .attr('stroke-dasharray', '5,4').attr('stroke-linecap', 'round').attr('opacity', .7);
-
-    /* Markers */
-    const markers = markerG.selectAll('g.gm').data(LOCS)
-      .join(enter => {
-        const g = enter.append('g').attr('class', 'gm');
-        g.append('circle')
-          .attr('r', d => d.home ? 7 : 5)
-          .attr('fill', d => d.home ? '#9B8264' : '#4A8FC0')
-          .attr('stroke', 'white').attr('stroke-width', 2);
-        return g;
-      });
-
-    /* Tooltip */
-    const tt = Object.assign(document.createElement('div'), { className: 'globe-tt' });
-    tt.style.cssText = 'display:none;position:absolute;pointer-events:none;z-index:5;background:white;border-radius:7px;padding:5px 10px;font-size:.76rem;line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.13)';
-    wrap.appendChild(tt);
-    markers.filter(d => !d.home)
-      .on('mouseover', (e, d) => {
-        const r = wrap.getBoundingClientRect();
-        tt.innerHTML = `<strong>${d.name.split(',')[0]}</strong><br><span style="color:#999">${d.desc||''}</span>`;
-        tt.style.display = 'block';
-        tt.style.left = (e.clientX - r.left + 12) + 'px';
-        tt.style.top  = (e.clientY - r.top  - 42) + 'px';
-      })
-      .on('mousemove', e => {
-        const r = wrap.getBoundingClientRect();
-        tt.style.left = (e.clientX - r.left + 12) + 'px';
-        tt.style.top  = (e.clientY - r.top  - 42) + 'px';
-      })
-      .on('mouseout', () => { tt.style.display = 'none'; });
-
-    /* ── Redraw ── */
-    function redraw() {
-      gLine.attr('d', pathGen);
-      landG.selectAll('path').attr('d', pathGen);
-      countryG.selectAll('path').attr('d', pathGen);
-      stateG.selectAll('path').attr('d', pathGen);
-      routes.attr('d', d => pathGen(d));
-      markers.each(function(d) {
-        const p = projection([d.lng, d.lat]);
-        d3.select(this).attr('transform', p ? `translate(${p[0]},${p[1]})` : 'translate(-9999,-9999)');
-      });
-    }
-
-    /* ── Zoom ── */
-    function applyScale(s) {
-      curScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, s));
-      projection.scale(curScale);
-      redraw();
-    }
-
-    /* ── Reset to North America (animated) ── */
-    function resetView() {
-      const sλ = λ, sφ = φ, sS = curScale;
-      let dλ = INIT_λ - sλ;
-      while (dλ > 180) dλ -= 360; while (dλ < -180) dλ += 360;
-      const eλ = sλ + dλ;
-      const DUR = 750; let t0 = null;
-      (function tick(now) {
-        if (!t0) t0 = now;
-        const raw = Math.min((now - t0) / DUR, 1);
-        const t = 1 - Math.pow(1 - raw, 3);
-        λ = sλ + (eλ - sλ) * t;
-        φ = sφ + (INIT_φ - sφ) * t;
-        curScale = sS + (R - sS) * t;
-        projection.rotate([λ, φ]).scale(curScale);
-        redraw();
-        if (raw < 1) requestAnimationFrame(tick);
-        else { λ = INIT_λ; φ = INIT_φ; curScale = R; }
-      })(performance.now());
-    }
-
-    /* Button handlers */
-    document.getElementById('g-zoom-in') .onclick = () => applyScale(curScale * 1.35);
-    document.getElementById('g-zoom-out').onclick = () => applyScale(curScale / 1.35);
-    document.getElementById('g-reset')   .onclick = resetView;
-
-    /* ── Mouse drag ── */
-    svg.on('mousedown', e => { dragging = true; lastMX = e.clientX; lastMY = e.clientY; });
-    d3.select(window)
-      .on('mousemove.g', e => {
-        if (!dragging) return;
-        λ += (e.clientX - lastMX) * 0.38;
-        φ = Math.max(-80, Math.min(80, φ - (e.clientY - lastMY) * 0.38));
-        lastMX = e.clientX; lastMY = e.clientY;
-        projection.rotate([λ, φ]); redraw();
-      })
-      .on('mouseup.g', () => { dragging = false; });
-
-    /* ── Touch drag ── */
-    svg.on('touchstart', e => {
-      if (e.touches.length !== 1) return;
-      e.preventDefault();
-      dragging = true; lastMX = e.touches[0].clientX; lastMY = e.touches[0].clientY;
-    }, { passive: false })
-    .on('touchmove', e => {
-      if (!dragging || e.touches.length !== 1) return;
-      e.preventDefault();
-      λ += (e.touches[0].clientX - lastMX) * 0.38;
-      φ = Math.max(-80, Math.min(80, φ - (e.touches[0].clientY - lastMY) * 0.38));
-      lastMX = e.touches[0].clientX; lastMY = e.touches[0].clientY;
-      projection.rotate([λ, φ]); redraw();
-    }, { passive: false })
-    .on('touchend', () => { dragging = false; });
-
-    /* ── Load data ──
-         world-atlas/countries-50m  → filled land + country borders (50m = much more detail)
-         Natural Earth 110m admin-1 → US state + global province lines (geographic coordinates)
-    ── */
-    Promise.all([
-      d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json'),
-      d3.json('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_1_states_provinces_lines.geojson')
-        .catch(() => null)
-    ]).then(([world, admin1]) => {
-      landG.append('path')
-        .datum(topojson.feature(world, world.objects.land))
-        .attr('fill', '#E2DACB');
-
-      countryG.append('path')
-        .datum(topojson.mesh(world, world.objects.countries, (a, b) => a !== b))
-        .attr('fill', 'none')
-        .attr('stroke', 'rgba(155,138,108,.55)').attr('stroke-width', .4);
-
-      if (admin1) {
-        stateG.append('path')
-          .datum(admin1)
-          .attr('fill', 'none')
-          .attr('stroke', 'rgba(155,138,108,.35)').attr('stroke-width', .28);
-      }
-
-      redraw();
-    });
-  })();
-</script>
+</div>
